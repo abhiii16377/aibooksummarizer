@@ -1,0 +1,357 @@
+/* Epic 3D Animated AI Logo - Neon Cyberpunk Style */
+.cosmic-icon-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    perspective: 300px;
+}
+
+/* Main floating core */
+.cosmic-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    transform: translate(-50%, -50%);
+    animation: coreFloat 3s ease-in-out infinite;
+}
+
+.core-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff00ff, #00ffff, #ff00ff);
+    background-size: 200% 200%;
+    animation: gradientShift 2s ease infinite;
+    box-shadow: 
+        0 0 20px #ff00ff,
+        0 0 40px #00ffff,
+        0 0 60px #ff00ff,
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.core-inner::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white, 0 0 20px white;
+    animation: corePulse 1s ease-in-out infinite;
+}
+
+.core-inner::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+    animation: shine 2s ease-in-out infinite;
+}
+
+/* Orbital rings */
+.orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    transform-style: preserve-3d;
+}
+
+.orbit-1 {
+    width: 55px;
+    height: 55px;
+    border-color: rgba(0, 255, 255, 0.6);
+    animation: orbit1 4s linear infinite;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+.orbit-1::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #00ffff;
+    border-radius: 50%;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #00ffff;
+}
+
+.orbit-2 {
+    width: 45px;
+    height: 45px;
+    border-color: rgba(255, 0, 255, 0.6);
+    animation: orbit2 3s linear infinite reverse;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.4);
+}
+
+.orbit-2::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #ff00ff;
+    border-radius: 50%;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+/* Energy particles */
+.energy-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: particleFloat 2s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+    top: 10%;
+    left: 20%;
+    background: #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    background: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
+    animation-delay: 0.3s;
+}
+
+.particle:nth-child(3) {
+    bottom: 20%;
+    left: 10%;
+    background: #ffff00;
+    box-shadow: 0 0 10px #ffff00;
+    animation-delay: 0.6s;
+}
+
+.particle:nth-child(4) {
+    bottom: 15%;
+    right: 20%;
+    background: #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+    animation-delay: 0.9s;
+}
+
+/* Neon glow aura */
+.neon-aura {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.2) 0%, rgba(255, 0, 255, 0.1) 40%, transparent 70%);
+    animation: auraPulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Lightning bolts */
+.lightning-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: lightningFlash 3s ease-in-out infinite;
+}
+
+.lightning {
+    position: absolute;
+    width: 3px;
+    height: 15px;
+    background: linear-gradient(to bottom, white, #00ffff);
+    clip-path: polygon(50% 0%, 0% 100%, 50% 80%, 100% 100%);
+    opacity: 0;
+}
+
+.lightning-1 {
+    top: 5%;
+    right: 25%;
+    transform: rotate(-20deg);
+}
+
+.lightning-2 {
+    bottom: 10%;
+    left: 20%;
+    transform: rotate(30deg);
+    background: linear-gradient(to bottom, white, #ff00ff);
+}
+
+/* Tech grid background */
+.tech-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+    background: 
+        linear-gradient(90deg, transparent 49%, rgba(0, 255, 255, 0.5) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(0, 255, 255, 0.5) 50%, transparent 51%);
+    background-size: 10px 10px;
+    animation: gridMove 20s linear infinite;
+}
+
+/* Animations */
+@keyframes coreFloat {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-5px);
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes corePulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.8;
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes orbit1 {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) rotateX(60deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg) rotateX(60deg);
+    }
+}
+
+@keyframes orbit2 {
+    0% {
+        transform: translate(-50%, -50%) rotate(360deg) rotateY(60deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(0deg) rotateY(60deg);
+    }
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-10px) scale(1.5);
+        opacity: 1;
+    }
+}
+
+@keyframes auraPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.8;
+    }
+}
+
+@keyframes lightningFlash {
+    0%, 90%, 100% {
+        opacity: 0;
+    }
+    92%, 94%, 96% {
+        opacity: 1;
+    }
+    93%, 95% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes gridMove {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Small version */
+.cosmic-icon-sm .cosmic-core {
+    width: 30px;
+    height: 30px;
+}
+
+.cosmic-icon-sm .orbit-1 {
+    width: 42px;
+    height: 42px;
+}
+
+.cosmic-icon-sm .orbit-2 {
+    width: 34px;
+    height: 34px;
+}
+
+.cosmic-icon-sm .neon-aura {
+    width: 55px;
+    height: 55px;
+}
+
+/* Large version */
+.cosmic-icon-lg .cosmic-core {
+    width: 60px;
+    height: 60px;
+}
+
+.cosmic-icon-lg .orbit-1 {
+    width: 80px;
+    height: 80px;
+}
+
+.cosmic-icon-lg .orbit-2 {
+    width: 65px;
+    height: 65px;
+}
+
+.cosmic-icon-lg .neon-aura {
+    width: 120px;
+    height: 120px;
+}
